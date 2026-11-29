@@ -1,277 +1,548 @@
-14 Assignment Expance tracker is expance tracker project which is created using typescript
+# 💰 Assignment 14 — Personal Expense Tracker
 
-creat a folder E:\Projects\14asgmntsEtracker
-then open vs code and created index.ts on root
-now i have reame.txt
-and index.ts in the project also i have run in terminal
+**Personal Expense Tracker** is a beginner-friendly project created using **TypeScript**.
+
+The purpose of this assignment is to understand TypeScript concepts through a practical expense tracking example.
+
+---
+
+## 📌 Project Information
+
+| Detail | Description |
+|---|---|
+| Assignment | 14 |
+| Project Name | Expense Tracker |
+| Language | TypeScript |
+| Compiler | TypeScript Compiler (tsc) |
+| Runtime | Node.js |
+| Editor | Visual Studio Code |
+
+## 🛠️ 1. Project Setup
+
+### Step 1: Create Project Folder
+
+Create a folder at:
+
+```text
+E:\Projects\14asgmntsEtracker
+```
+
+### Step 2: Open VS Code
+
+Open the project folder in Visual Studio Code.
+
+Initially, create an `index.ts` file in the root directory.
+
+### Step 3: Install TypeScript
+
+Open the VS Code terminal and run:
+
+```bash
 npm install -g typescript
-and then i run command 
-tsc --init 
-file created tsconfig.json
-then i uncoments
+```
 
+This command installs TypeScript globally.
+
+### Step 4: Initialize TypeScript Configuration
+
+Run:
+
+```bash
+tsc --init
+```
+
+This command creates the `tsconfig.json` configuration file.
+
+### Step 5: Configure tsconfig.json
+
+Uncomment and configure these properties:
+
+```json
 "rootDir": "./src",
-    "outDir": "./dist",
+"outDir": "./dist",
+```
 
-in tsconfig.json file.
-and create  folder src on root and move index.ts file in src folder
-and 2nd folder dist and run command in terminal
-tsc                         <!--  Tsc alaways run on Root -->
-now i ahave 
-index.d.ts
-index.d.ts.map
-index.js
-index.js.map 
-in dist folder
+- **rootDir:** Specifies the source folder.
+- **outDir:** Specifies where compiled JavaScript files will be generated.
 
-and 
-index.ts
+### Step 6: Create Project Folders
 
-in src folder
+Create two folders in the project root:
 
-tsconfig.json 
-and readme.md
-on root
+```text
+Expense-Tracker/
+│
+├── src/
+│   └── index.ts
+│
+├── dist/
+│
+├── tsconfig.json
+└── README.md
+```
 
-(enum TypeScript ka ek feature hai jis se hum related constant values ka ek group bana sakte hain.
+Move `index.ts` into the `src` folder.
 
-Enum member	Value
-TypeScript by default numeric enum ki values 0 se start karta hai.  
-Categories.Food	            0
-Categories.Transport	    1
-Categories.Bills	        2
-Categories.Entertainment	3)   <!--  /*kuch error vs code restart per jatey hain*/ -->
+### Step 7: Compile TypeScript
 
-now my enum have this code only in index.ts
+Run this command from the project root:
+
+```bash
+tsc
+```
+
+The TypeScript compiler generates JavaScript output inside the `dist` folder.
+
+Depending on your TypeScript configuration, you may also see declaration and source map files.
+
+---
+
+## 📚 2. Enum — Expense Categories
+
+### What is an Enum?
+
+**Enum** is a TypeScript feature that allows us to create a group of related named constant values.
+
+We will use Enum to define expense categories.
+
+### Enum Code
+
+```typescript
 enum Categories {
-    Foods,
+    Food,
     Transport,
     Bills,
     Entertainment
 }
+```
 
+### Understanding Numeric Enum
 
-Type Alias (type Expense) structure Define karne k liye 
-<!-- Learning Points: TypeScript mein apna custom type kaise banate hain.
-     type keyword se hum apna custom data type bana sakte hain. -->
+By default, TypeScript assigns numeric values starting from `0`.
 
-1. id >>>>>>(ki value)>>>>> number      
-2. title >>>(ki value)>>>>> String      
-3. amount>>>(ki value)>>>>> number     
-4. category>(ki value)>>>>> categories 
-5. Notes>>>>(ki value)>>>>> String      
+| Enum Member | Value |
+|---|---:|
+| Categories.Food | 0 |
+| Categories.Transport | 1 |
+| Categories.Bills | 2 |
+| Categories.Entertainment | 3 |
 
-Example: Hamare Expense Tracker mein har expense ka ek fixed 
-structure hoga.
+**Important:** Enum values automatically increase by 1 unless manually specified.
 
-Property	                Data Type               	Example
-id	                        number	                       1
-title	                    string	                    Biryani
-amount	                    number	                      850
-category	                Categories	                 Food
-notes                   	string	                    Dinner
+---
 
-now i made expense1, expense2, expense3, expense4, expense5,  Object in typescript.
+## 📚 3. Type Alias — Expense
 
-like:
-<!-- const expense1: Expense = {
+### What is a Type Alias?
+
+In TypeScript, we use the `type` keyword to create our own custom data types.
+
+It helps us define the structure of an object.
+
+### Learning Point
+
+> Learn how to create a custom type using the `type` keyword.
+
+### Expense Structure
+
+Our Expense Tracker requires five properties for every expense.
+
+| Property | Data Type | Example |
+|---|---|---|
+| id | number | 1 |
+| title | string | Biryani |
+| amount | number | 850 |
+| category | Categories | Food |
+| notes | string | Dinner |
+
+### Type Alias Code
+
+```typescript
+type Expense = {
+    id: number;
+    title: string;
+    amount: number;
+    category: Categories;
+    notes: string;
+};
+```
+
+**Understanding the code:**
+
+- `type` — Creates a custom type.
+- `Expense` — Name of our custom type.
+- `{ }` — Defines the object structure.
+- `id` — Expense ID.
+- `title` — Expense name.
+- `amount` — Expense amount.
+- `category` — Expense category.
+- `notes` — Additional information.
+
+---
+
+## 📚 4. Creating Expense Objects
+
+Now we will create five different expense objects using our `Expense` type.
+
+### Expense 1
+
+```typescript
+const expense1: Expense = {
     id: 1,
-    title: "Briyani",
+    title: "Biryani",
     amount: 850,
     category: Categories.Food,
     notes: "Dinner"
-}
+};
+```
 
+### Expense 2
+
+```typescript
 const expense2: Expense = {
     id: 2,
     title: "Bus Fare",
     amount: 100,
     category: Categories.Transport,
     notes: "Office Travel"
-}
+};
+```
 
+### Expense 3
+
+```typescript
 const expense3: Expense = {
     id: 3,
     title: "Electric Bill",
     amount: 2500,
     category: Categories.Bills,
     notes: "Monthly Electricity"
-}
+};
+```
 
+### Expense 4
+
+```typescript
 const expense4: Expense = {
     id: 4,
     title: "Movie Ticket",
     amount: 600,
     category: Categories.Entertainment,
     notes: "Weekend Movie"
-}
+};
+```
 
+### Expense 5
+
+```typescript
 const expense5: Expense = {
     id: 5,
     title: "Pizza",
     amount: 1200,
     category: Categories.Food,
     notes: "Dinner With Friends"
-}
- -->
+};
+```
 
-const — variable banata hai.
-expense1 — variable ka naam hai.
-: Expense — TypeScript ko batata hai ke object ka structure Expense type jaisa hona chahiye.
-{ } — object ki boundaries hain.
-id, title, amount, category, notes — object ki properties hain.
+### Understanding the Object
 
+| Code | Explanation |
+|---|---|
+| `const` | Declares a variable |
+| `expense1` | Variable name |
+| `: Expense` | Tells TypeScript which structure to follow |
+| `{ }` | Object boundaries |
+| `id` | Object property |
+| `title` | Object property |
+| `amount` | Object property |
+| `category` | Object property |
+| `notes` | Object property |
 
+**Important:** Every object must follow the structure defined in the `Expense` type.
 
+---
 
-TypeScript ka ek important concept : Array                of Objects.
-                                        /* [1,2,3,4,5]; */  
-<!-- const expenses: Expense[] = [
+## 📚 5. Array of Objects — Expense[]
+
+### What is an Array of Objects?
+
+An array can store multiple values.
+
+An array of objects stores multiple objects together in a single variable.
+
+Example:
+
+```typescript
+[1, 2, 3, 4, 5];
+```
+
+### Creating an Expense Array
+
+Now we will store all five expense objects inside one array.
+
+```typescript
+const expenses: Expense[] = [
     expense1,
     expense2,
     expense3,
     expense4,
     expense5
-]; -->
+];
+```
 
-Code's              Detail
-const	            Variable declare karna
-expenses	        Array ka naam
-: Expense[]	        Is array mein Expense type ke objects honge
-[	                Array start
-expense1	        Pehla object
-expense2	        Doosra object
-expense3	        Teesra object
-expense4	        Chautha object
-expense5	        Paanchwa object
-]	                Array end
+### Understanding the Code
 
-Expense[]           ka matlab
+| Code | Explanation |
+|---|---|
+| `const` | Declares a variable |
+| `expenses` | Array name |
+| `: Expense[]` | Array will contain Expense objects |
+| `[` | Array starts |
+| `expense1` | First object |
+| `expense2` | Second object |
+| `expense3` | Third object |
+| `expense4` | Fourth object |
+| `expense5` | Fifth object |
+| `]` | Array ends |
 
-TypeScript ko batana ke is array mein Expense type ke objects hi honge.
+### What Does Expense[] Mean?
 
-console.log(expenses); <!-- Likh kar Array ko console mein check karein -->
+`Expense[]` tells TypeScript:
 
-Ab run karein
-terminal mein project root pe:
+> This array can contain multiple objects that follow the Expense structure.
+
+### Display the Expense Array
+
+```typescript
+console.log(expenses);
+```
+
+This displays all five expenses in the console.
+
+---
+
+## ▶️ 6. Run the TypeScript Project
+
+Open the terminal in the project root.
+
+### Step 1: Compile TypeScript
+
+```bash
 tsc
+```
 
-then:
+### Step 2: Run JavaScript
+
+```bash
 node dist/index.js
+```
 
-Aapko console mein 5 expenses ka array nazar aayega.
+**Expected Result:** You should see an array containing five expense objects in the terminal.
 
+---
 
-Function Of addExpense
+## 📚 7. Function — addExpense()
 
-Hamare assignment mein function ko do cheezen chahiye:
+### What is a Function?
 
-1. prevExpenses — pehle se mojood expenses ki array. <!-- Previous Expenses -->
-2. newExpense —   naya expense object.                 <!-- New Expense --> 
-Like:
-    function addExpense(prevExpenses, newExpense) {
+A function is a reusable block of code that performs a specific task.
+
+In our Expense Tracker, we will create a function to add a new expense to an existing expense array.
+
+### Our Function Needs Two Parameters
+
+1. **prevExpenses:** The existing expenses array.
+2. **newExpense:** The new expense object.
+
+### Basic Function Structure
+
+```typescript
+function addExpense(
+    prevExpenses,
+    newExpense
+) {
 
 }
+```
 
-<!-- 
-function                function banane ka keyword.
+### Understanding the Function
 
-addExpense              function ka naam.
+| Code | Explanation |
+|---|---|
+| `function` | Keyword to create a function |
+| `addExpense` | Function name |
+| `()` | Parameters are written here |
+| `{}` | Function body |
 
-()                      function ke parameters likhne ki jagah.
+### Adding TypeScript Types
 
-{}                      function ka body, jahan kaam hoga. -->
-
-CODE:
-function addExpense (
+```typescript
+function addExpense(
     prevExpenses: Expense[],
-    newExpenses: Expense
-){
+    newExpense: Expense
+): Expense[] {
+
+    return [...prevExpenses, newExpense];
 
 }
+```
 
-<!-- Hamare function mein 2 parameters hain:
-1. prevExpenses — purani expenses array.
-2. newExpense — naya expense object.
+### Understanding the Parameters
 
-prevExpenses: Expense[]  // Multiple expenses (Array)
-newExpense: Expense      // Sirf ek expense (Object) -->
+| Parameter | Data Type | Purpose |
+|---|---|---|
+| prevExpenses | Expense[] | Existing expense array |
+| newExpense | Expense | One new expense object |
+| return type | Expense[] | Returns a new expense array |
 
-<!-- function ke { } ke andar ki line: -->
+### Understanding the Spread Operator (...)
+
+```typescript
 return [...prevExpenses, newExpense];
+```
 
-<!-- Is line ko samjhein
-- ...prevExpenses — purane tamam expenses naye array mein copy honge.
-- newExpense — naya expense akhir mein add hoga.
-- return — function naya array wapas dega. -->
+Let's break it down:
 
-<!-- Complete CODE:  -->
+- `...prevExpenses` — Copies all existing expenses into a new array.
+- `newExpense` — Adds the new expense at the end.
+- `return` — Sends the newly created array back.
+
+**Important:** This approach does not modify the original array. It creates a new array.
+
+---
+
+## 📚 8. Creating Expense 6
+
+Now let's create our sixth expense.
+
+### New Expense Object
+
+```typescript
 const expense6: Expense = {
     id: 6,
     title: "Grocery",
     amount: 1500,
     category: Categories.Food,
-    notes: "Monthly shopping"
+    notes: "Monthly Shopping"
 };
+```
 
+### Function Call
 
-<!-- New Expense -->
-const expense6: Expense = {
-    id: 6,
-    title: "Grocery",
-    amount: 1500,
-    category: Categories.Food,
-    notes: "Monthly shopping"
-};
+Now we will pass our existing array and the new expense object to the function.
 
-
-<!-- 
-Function call -->
+```typescript
 const updatedExpenses = addExpense(expenses, expense6);
 
 console.log(updatedExpenses);
+```
 
-Breakdown CODE:
-addExpense()            function call ho raha hai.
-expenses                purani 5 expenses ki array.
-expense6                naya expense object.
-updatedExpenses         function se milne wali nayi array.
+### Understanding the Function Call
 
-Finaly run 
-tsc                      <!-- for index.ts -->
-node dist/index.js       <!--  dist mein jo index.js hai us kay liye -->
+| Code | Explanation |
+|---|---|
+| `addExpense()` | Calls the function |
+| `expenses` | Existing array containing five expenses |
+| `expense6` | New expense object |
+| `updatedExpenses` | Stores the new array returned by the function |
 
-<!-- Yahan do arrays hain:
+---
 
-- expenses                  original array, jisme 5 expenses hain.
-- updatedExpenses           new array, jisme 6 expenses hain.
+## 📊 9. Understanding Two Different Arrays
 
-Kyun? Kyun ke humne spread operator use kiya: -->
+After calling our function, we have two arrays.
 
+### Original Array
+
+```typescript
+expenses
+```
+
+Contains **5 expenses**.
+
+### Updated Array
+
+```typescript
+updatedExpenses
+```
+
+Contains **6 expenses**.
+
+### Why Are There Two Arrays?
+
+Because we used the Spread Operator:
+
+```typescript
 return [...prevExpenses, newExpense];
+```
 
-<!-- Ye original array ko modify nahi karta. Ye ek naya array banata hai. -->
+It creates a new array instead of modifying the original array.
 
+### Expected Output
 
+```text
+Original: 5
+Updated: 6
+```
 
-Learning Point
-Aaj aapne kya seekha?
-Personal Expense Tracker — Progress
+---
 
-                                        Enum Categories
-                                        Completed
+## ▶️ 10. Final Run Commands
 
-                Type Alias Expense
-                Completed
+Run these commands from the project root.
 
-                                                        5 Expense Objects
-                                                        Completed
+**First: Compile TypeScript**
 
-        Expense Array Expense[]
-        Completed
+```bash
+tsc
+```
 
-                                    Spread Operator ...
-                                    Completed
+**Second: Execute JavaScript**
 
-                                                            addExpense() Function
-                                                            Completed
+```bash
+node dist/index.js
+```
+
+---
+
+## 🎯 11. Learning Progress
+
+### Personal Expense Tracker — Assignment 14
+
+- [x] Project Setup
+- [x] TypeScript Installation
+- [x] tsconfig.json Configuration
+- [x] Enum — Categories
+- [x] Type Alias — Expense
+- [x] Creating Five Expense Objects
+- [x] Array of Objects — Expense[]
+- [x] Spread Operator — `...`
+- [x] addExpense() Function
+- [x] Adding Sixth Expense
+- [x] Original vs Updated Array
+
+---
+
+## 🧠 12. What Did I Learn Today?
+
+Through this assignment, I learned the following TypeScript concepts:
+
+| No. | Concept | Purpose |
+|---:|---|---|
+| 1 | Enum | Group related constant values |
+| 2 | Type Alias | Create custom data types |
+| 3 | Objects | Store structured information |
+| 4 | Array of Objects | Store multiple objects |
+| 5 | Functions | Create reusable code |
+| 6 | Parameters | Pass information to functions |
+| 7 | Return | Return a result from a function |
+| 8 | Spread Operator | Create a new array from existing values |
+| 9 | Type Annotations | Define data types |
+| 10 | TypeScript Compiler | Convert TypeScript into JavaScript |
+
+---
+
+**Assignment 14 — Personal Expense Tracker**
+
+*Learning TypeScript step by step through practical coding.*
+
