@@ -255,7 +255,7 @@ return [...prevExpenses, newExpense];
 
 
 Learning Point
-Aaj aapne kya seekha?
+
 Personal Expense Tracker — Progress
 
                                         Enum Categories
